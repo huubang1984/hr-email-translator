@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Email Translator</title>
+
+    <!-- Office.js - bắt buộc cho mọi Office Add-in -->
+    <script src="https://appsforoffice.microsoft.com/lib/1.1/hosted/office.js"></script>
+
+    <link rel="stylesheet" href="taskpane.css">
+</head>
+<body>
+    <div class="app-container">
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-mark">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                    <rect width="28" height="28" rx="6" fill="url(#grad1)"/>
+                    <path d="M8 10 L14 18 L20 10" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <circle cx="14" cy="20" r="1.5" fill="white"/>
+                    <defs>
+                        <linearGradient id="grad1" x1="0" y1="0" x2="28" y2="28">
+                            <stop offset="0%" stop-color="#D63447"/>
+                            <stop offset="100%" stop-color="#8B1538"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <div class="header-text">
+                <h1>HR Email Translator</h1>
+                <p class="subtitle">Dịch thuật chuyên dụng cho HCNS</p>
+            </div>
+            <button id="btn-settings" class="icon-btn header-settings" title="Cài đặt">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+            </button>
+        </header>
+
+        <!-- Tabs -->
+        <nav class="tabs">
+            <button class="tab-button active" data-tab="read">
+                <span class="tab-icon">📥</span>
+                <span>Nhận</span>
+            </button>
+            <button class="tab-button" data-tab="compose">
+                <span class="tab-icon">✉️</span>
+                <span>Soạn</span>
+            </button>
+            <button class="tab-button" data-tab="templates">
+                <span class="tab-icon">📋</span>
+                <span>Mẫu</span>
+            </button>
+            <button class="tab-button" data-tab="history">
+                <span class="tab-icon">🕐</span>
+                <span>Lịch sử</span>
+            </button>
+        </nav>
+
+        <!-- TAB 1: Dịch email đang đọc -->
+        <section class="tab-panel active" id="panel-read">
+
+            <div class="panel-header">
+                <div>
+                    <h2>Dịch nội dung email</h2>
+                    <p class="helper-text">Tự động phát hiện ngôn ngữ và dịch sang tiếng Việt</p>
+                </div>
+                <button id="btn-refresh" class="icon-btn" title="Tải lại email">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.65 2.35A7 7 0 1 0 15 8h-2a5 5 0 1 1-1.48-3.54L9 7h6V1l-1.35 1.35z" fill="currentColor"/></svg>
+                </button>
+            </div>
+
+            <div class="email-meta" id="email-meta">
+                <div class="meta-row">
+                    <span class="meta-label">Từ:</span>
+                    <span class="meta-value" id="meta-from">—</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">Chủ đề:</span>
+                    <span class="meta-value" id="meta-subject">—</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">Ngôn ngữ:</span>
+                    <span class="meta-value language-badge" id="meta-language">Chưa phát hiện</span>
+                </div>
+            </div>
+
+            <div class="translation-block">
+                <div class="block-label">
+                    <span>Chủ đề đã dịch</span>
+                    <button class="copy-btn" data-target="translated-subject" title="Copy">📋</button>
+                </div>
+                <div class="translation-output subject" id="translated-subject">—</div>
+            </div>
+
+            <div class="translation-block main-block">
+                <div class="block-label">
+                    <span>Nội dung đã dịch</span>
+                    <div class="block-actions">
+                        <button class="copy-btn" data-target="translated-body" title="Copy toàn bộ">📋 Copy</button>
+                    </div>
+                </div>
+                <div class="translation-output body" id="translated-body">
+                    <div class="empty-state">
+                        <div class="empty-icon">📧</div>
+                        <p>Nhấn <strong>"Dịch email này"</strong> để bắt đầu</p>
+                    </div>
+                </div>
+            </div>
+
+            <button id="btn-translate-email" class="primary-btn">
+                <span class="btn-icon">🌐</span>
+                <span class="btn-text">Dịch email này</span>
+            </button>
+
+        </section>
+
+        <!-- TAB 2: Soạn phản hồi -->
+        <section class="tab-panel" id="panel-compose">
+
+            <div class="panel-header">
+                <div>
+                    <h2>Soạn &amp; dịch phản hồi</h2>
+                    <p class="helper-text">Viết tiếng Việt, dịch sang Nhật hoặc Anh</p>
+                </div>
+            </div>
+
+            <div class="lang-selector">
+                <label class="lang-label">Dịch sang:</label>
+                <div class="lang-options">
+                    <button class="lang-option active" data-lang="ja">
+                        <span class="flag">🇯🇵</span>
+                        <span>Tiếng Nhật</span>
+                    </button>
+                    <button class="lang-option" data-lang="en">
+                        <span class="flag">🇬🇧</span>
+                        <span>Tiếng Anh</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="compose-block">
+                <label class="block-label-simple">Nội dung tiếng Việt</label>
+                <textarea
+                    id="compose-input"
+                    class="compose-textarea"
+                    placeholder="Nhập nội dung email bạn muốn phản hồi bằng tiếng Việt...&#10;&#10;Mẹo: vào tab 'Mẫu' để dùng nhanh các template chuẩn HR."
+                    rows="6"></textarea>
+                <div class="char-counter"><span id="char-count">0</span> ký tự</div>
+            </div>
+
+            <button id="btn-translate-compose" class="primary-btn">
+                <span class="btn-icon">🌐</span>
+                <span class="btn-text">Dịch sang tiếng Nhật</span>
+            </button>
+
+            <div class="compose-block result-block">
+                <div class="block-label">
+                    <span>Kết quả dịch</span>
+                    <div class="block-actions">
+                        <button class="copy-btn" data-target="compose-output" title="Copy">📋 Copy</button>
+                        <button class="insert-btn" id="btn-insert-reply" title="Chèn vào email đang soạn">📥 Chèn</button>
+                    </div>
+                </div>
+                <div class="translation-output body" id="compose-output">
+                    <div class="empty-state">
+                        <div class="empty-icon">✍️</div>
+                        <p>Kết quả sẽ hiện ở đây</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- TAB 3: Templates -->
+        <section class="tab-panel" id="panel-templates">
+            <div class="panel-header">
+                <div>
+                    <h2>Mẫu phản hồi HR</h2>
+                    <p class="helper-text">Chọn mẫu để nạp vào ô soạn tiếng Việt</p>
+                </div>
+            </div>
+            <div class="template-list" id="template-list"></div>
+        </section>
+
+        <!-- TAB 4: History -->
+        <section class="tab-panel" id="panel-history">
+            <div class="panel-header">
+                <div>
+                    <h2>Lịch sử dịch</h2>
+                    <p class="helper-text">50 bản dịch gần nhất (lưu trên máy)</p>
+                </div>
+                <button id="btn-history-clear" class="icon-btn" title="Xoá lịch sử">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="3 6 5 6 21 6"/>
+                        <path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"/>
+                        <path d="M10 11v6"/><path d="M14 11v6"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="history-list" id="history-list"></div>
+        </section>
+
+        <!-- Toast -->
+        <div class="toast" id="toast"></div>
+
+        <!-- Loading overlay -->
+        <div class="loading-overlay" id="loading-overlay">
+            <div class="spinner"></div>
+            <p id="loading-text">Đang dịch...</p>
+        </div>
+
+        <!-- PII Warning Modal -->
+        <div class="modal-overlay" id="pii-modal">
+            <div class="modal">
+                <div class="modal-header">
+                    <div class="modal-icon">⚠️</div>
+                    <div>
+                        <h3>Cảnh báo: Thông tin nhạy cảm</h3>
+                        <p class="modal-subtitle">Nội dung có thể chứa dữ liệu không nên gửi ra dịch vụ bên ngoài</p>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <p class="modal-intro">Hệ thống phát hiện các mục sau:</p>
+                    <div class="pii-list" id="pii-list"></div>
+                    <div class="modal-hint">
+                        <strong>Nên làm gì?</strong><br>
+                        Nếu nội dung thực sự nhạy cảm (lương, CCCD, tài khoản…), hãy dịch thủ công hoặc chỉ copy phần không nhạy cảm.
+                        Nếu phát hiện sai (ví dụ: con số không phải CCCD), bạn có thể bỏ qua.
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-secondary" id="btn-pii-cancel">Hủy, quay lại</button>
+                    <button class="btn-warning" id="btn-pii-proceed">Tôi hiểu, vẫn dịch</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div class="modal-overlay" id="settings-modal">
+            <div class="modal settings-modal">
+                <div class="modal-header">
+                    <div class="modal-icon">⚙️</div>
+                    <div>
+                        <h3>Cài đặt</h3>
+                        <p class="modal-subtitle">Provider, API key, glossary, chế độ PII</p>
+                    </div>
+                    <button id="btn-settings-close" class="icon-btn close-x" title="Đóng">✕</button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="settings-section">
+                        <label class="settings-label">Provider dịch</label>
+                        <select id="set-provider" class="settings-select">
+                            <option value="mymemory">MyMemory (miễn phí, mặc định)</option>
+                            <option value="gemini">Google Gemini (cần API key) — khuyến nghị</option>
+                            <option value="google">Google Cloud Translation (cần API key)</option>
+                            <option value="libre">LibreTranslate</option>
+                        </select>
+                        <p class="settings-help">
+                            <strong>Gemini</strong> cho chất lượng tốt nhất, hiểu thuật ngữ HR, giữ ngữ cảnh dài.
+                            Lấy key miễn phí tại <code>aistudio.google.com/apikey</code>.
+                        </p>
+                    </div>
+
+                    <div class="settings-section">
+                        <label class="settings-label">Gemini API key</label>
+                        <input id="set-gemini-key" type="password" class="settings-input" placeholder="AIza...">
+                        <label class="settings-label" style="margin-top:10px;">Gemini model</label>
+                        <select id="set-gemini-model" class="settings-select">
+                            <option value="gemini-2.0-flash">gemini-2.0-flash (nhanh, khuyến nghị)</option>
+                            <option value="gemini-2.5-flash">gemini-2.5-flash (mới hơn)</option>
+                            <option value="gemini-2.5-pro">gemini-2.5-pro (chính xác cao, chậm hơn)</option>
+                        </select>
+                    </div>
+
+                    <div class="settings-section">
+                        <label class="settings-label">Google Translate API key (tuỳ chọn)</label>
+                        <input id="set-google-key" type="password" class="settings-input" placeholder="AIza...">
+                    </div>
+
+                    <div class="settings-section">
+                        <label class="settings-label">LibreTranslate API key (tuỳ chọn)</label>
+                        <input id="set-libre-key" type="password" class="settings-input">
+                    </div>
+
+                    <div class="settings-section">
+                        <label class="settings-label">Chế độ cảnh báo PII</label>
+                        <select id="set-pii-mode" class="settings-select">
+                            <option value="balanced">Cân bằng (khuyến nghị)</option>
+                            <option value="strict">Nghiêm ngặt (cảnh báo mọi pattern)</option>
+                        </select>
+                    </div>
+
+                    <div class="settings-section">
+                        <label class="settings-label">Glossary tuỳ chỉnh</label>
+                        <p class="settings-help">Thuật ngữ bạn thêm sẽ được ưu tiên khi dịch. Có sẵn hơn 80 thuật ngữ HR mặc định.</p>
+                        <div class="glossary-add-row">
+                            <input id="glossary-src" class="settings-input" placeholder="Thuật ngữ gốc (JA/EN)">
+                            <input id="glossary-tgt" class="settings-input" placeholder="Bản dịch VI">
+                            <button id="btn-glossary-add" class="btn-secondary">+ Thêm</button>
+                        </div>
+                        <div class="glossary-list" id="glossary-list"></div>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button class="btn-secondary" id="btn-settings-close2" onclick="document.getElementById('settings-modal').classList.remove('show')">Đóng</button>
+                    <button class="btn-warning btn-primary-action" id="btn-settings-save">💾 Lưu cài đặt</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="taskpane.js"></script>
+</body>
+</html>
