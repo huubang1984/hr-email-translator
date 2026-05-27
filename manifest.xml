@@ -7,7 +7,7 @@
     xsi:type="MailApp">
 
   <!-- ID duy nhất của add-in. Khi triển khai thật, hãy thay bằng GUID mới (tạo tại https://www.guidgen.com) -->
-  <Id>a1b2c3d4-e5f6-7890-abcd-ef1234567890</Id>
+  <Id>390898e1-eb7d-477b-9595-33d8283a1465</Id>
   <Version>1.0.0.0</Version>
   <ProviderName>HR Department</ProviderName>
   <DefaultLocale>vi-VN</DefaultLocale>
@@ -15,15 +15,15 @@
   <DisplayName DefaultValue="HR Email Translator" />
   <Description DefaultValue="Dịch email tiếng Nhật/Anh sang tiếng Việt và soạn phản hồi tự động cho bộ phận HCNS"/>
 
-  <IconUrl DefaultValue="https://YOUR-DOMAIN/assets/icon-64.png"/>
-  <HighResolutionIconUrl DefaultValue="https://YOUR-DOMAIN/assets/icon-128.png"/>
+  <IconUrl DefaultValue="https://huubang1984.github.io/hr-email-translator/assets/icon-64.png"/>
+  <HighResolutionIconUrl DefaultValue="https://huubang1984.github.io/hr-email-translator/assets/icon-128.png"/>
 
-  <SupportUrl DefaultValue="https://YOUR-DOMAIN/support"/>
+  <SupportUrl DefaultValue="https://github.com/huubang1984/hr-email-translator"/>
 
   <!-- Domain mà add-in được phép tải resource -->
   <!-- Domains add-in được phép gọi (CORS-safe) -->
   <AppDomains>
-    <AppDomain>https://YOUR-DOMAIN</AppDomain>
+    <AppDomain>https://huubang1984.github.io/hr-email-translator</AppDomain>
     <AppDomain>https://api.mymemory.translated.net</AppDomain>
     <AppDomain>https://libretranslate.com</AppDomain>
     <AppDomain>https://translation.googleapis.com</AppDomain>
@@ -43,7 +43,7 @@
   <FormSettings>
     <Form xsi:type="ItemRead">
       <DesktopSettings>
-        <SourceLocation DefaultValue="https://YOUR-DOMAIN/taskpane.html"/>
+        <SourceLocation DefaultValue="https://huubang1984.github.io/hr-email-translator/taskpane.html"/>
         <RequestedHeight>450</RequestedHeight>
       </DesktopSettings>
     </Form>
@@ -126,12 +126,12 @@
 
     <Resources>
       <bt:Images>
-        <bt:Image id="Icon.16x16" DefaultValue="https://YOUR-DOMAIN/assets/icon-16.png"/>
-        <bt:Image id="Icon.32x32" DefaultValue="https://YOUR-DOMAIN/assets/icon-32.png"/>
-        <bt:Image id="Icon.80x80" DefaultValue="https://YOUR-DOMAIN/assets/icon-80.png"/>
+        <bt:Image id="Icon.16x16" DefaultValue="https://huubang1984.github.io/hr-email-translator/assets/icon-16.png"/>
+        <bt:Image id="Icon.32x32" DefaultValue="https://huubang1984.github.io/hr-email-translator/assets/icon-32.png"/>
+        <bt:Image id="Icon.80x80" DefaultValue="https://huubang1984.github.io/hr-email-translator/assets/icon-80.png"/>
       </bt:Images>
       <bt:Urls>
-        <bt:Url id="Taskpane.Url" DefaultValue="https://YOUR-DOMAIN/taskpane.html"/>
+        <bt:Url id="Taskpane.Url" DefaultValue="https://huubang1984.github.io/hr-email-translator/taskpane.html"/>
       </bt:Urls>
       <bt:ShortStrings>
         <bt:String id="GroupLabel" DefaultValue="HR Dịch thuật"/>

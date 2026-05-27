@@ -84,23 +84,38 @@ outlook-hr-translator/
 
 ## 🚀 Triển khai
 
-### Bước 1 — Host các file static trên HTTPS
+### Bước 1 — Host các file static trên HTTPS (GitHub Pages, tự động)
 
-Office Add-in **bắt buộc HTTPS**. Chọn một trong:
+Office Add-in **bắt buộc HTTPS**. Repo này đã có sẵn workflow
+`.github/workflows/deploy-pages.yml` tự build và deploy lên GitHub Pages
+mỗi khi push vào `main`.
 
-- **GitHub Pages** (free, đơn giản nhất): push `src/taskpane/` + `assets/` lên repo, bật Pages
-- **Vercel / Netlify**: kéo-thả folder, tự cấp HTTPS
-- **Azure Static Web Apps / AWS S3 + CloudFront**: cho enterprise
+Chỉ cần bật Pages 1 lần: **Settings → Pages → Build and deployment →
+Source = GitHub Actions**. Sau khi workflow chạy xong, add-in được host tại:
 
-### Bước 2 — Cập nhật manifest.xml
-
-Thay tất cả `https://YOUR-DOMAIN` bằng URL thật của bạn. Ví dụ đã host tại `https://takagi-hr.github.io/translator`:
-
-```bash
-sed -i 's|https://YOUR-DOMAIN|https://takagi-hr.github.io/translator|g' manifest.xml
+```
+https://huubang1984.github.io/hr-email-translator/taskpane.html
 ```
 
-Đổi cả `<Id>` bằng GUID mới (sinh tại [guidgen.com](https://www.guidgen.com)).
+(Workflow gom `src/taskpane/*` và `assets/` ra thư mục gốc của site nên
+`taskpane.html` và `assets/...` nằm đúng đường dẫn mà manifest tham chiếu.)
+
+> Muốn host nơi khác (Vercel / Netlify / Azure)? Cứ trỏ tới thư mục
+> `src/taskpane` + `assets` rồi thay domain trong `manifest.xml`.
+
+### Bước 2 — manifest.xml (đã cấu hình sẵn)
+
+`manifest.xml` đã được điền sẵn:
+- Domain: `https://huubang1984.github.io/hr-email-translator`
+- `<Id>`: GUID thật, duy nhất cho add-in này
+
+Nếu deploy sang domain khác, thay lại domain bằng:
+
+```bash
+sed -i 's|https://huubang1984.github.io/hr-email-translator|https://YOUR-DOMAIN|g' manifest.xml
+```
+
+Và đổi `<Id>` bằng GUID mới (sinh tại [guidgen.com](https://www.guidgen.com)).
 
 ### Bước 3 — Sideload vào Outlook
 
