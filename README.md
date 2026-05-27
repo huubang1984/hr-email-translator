@@ -84,35 +84,33 @@ outlook-hr-translator/
 
 ## 🚀 Triển khai
 
-### Bước 1 — Host các file static trên HTTPS (GitHub Pages, tự động)
+### Bước 1 — Host các file static trên HTTPS (Vercel, tự động)
 
-Office Add-in **bắt buộc HTTPS**. Repo này đã có sẵn workflow
-`.github/workflows/deploy-pages.yml` tự build và deploy lên GitHub Pages
-mỗi khi push vào `main`.
-
-Chỉ cần bật Pages 1 lần: **Settings → Pages → Build and deployment →
-Source = GitHub Actions**. Sau khi workflow chạy xong, add-in được host tại:
+Office Add-in **bắt buộc HTTPS**. Repo này đã kết nối **Vercel**, tự deploy
+mỗi khi push (preview cho PR, production cho `main`). Vercel phục vụ thẳng từ
+gốc repo nên add-in chạy tại:
 
 ```
-https://huubang1984.github.io/hr-email-translator/taskpane.html
+https://hr-email-translator.vercel.app/src/taskpane/taskpane.html
 ```
 
-(Workflow gom `src/taskpane/*` và `assets/` ra thư mục gốc của site nên
-`taskpane.html` và `assets/...` nằm đúng đường dẫn mà manifest tham chiếu.)
+`taskpane.html` nạp `taskpane.css` / `taskpane.js` theo đường dẫn tương đối nên
+giữ nguyên thư mục `src/taskpane/`; icon nằm ở `/assets/...`.
 
-> Muốn host nơi khác (Vercel / Netlify / Azure)? Cứ trỏ tới thư mục
+> Muốn host nơi khác (Netlify / Azure / GitHub Pages)? Cứ trỏ tới
 > `src/taskpane` + `assets` rồi thay domain trong `manifest.xml`.
 
 ### Bước 2 — manifest.xml (đã cấu hình sẵn)
 
 `manifest.xml` đã được điền sẵn:
-- Domain: `https://huubang1984.github.io/hr-email-translator`
+- Domain: `https://hr-email-translator.vercel.app`
+- Đường dẫn task pane: `/src/taskpane/taskpane.html`
 - `<Id>`: GUID thật, duy nhất cho add-in này
 
 Nếu deploy sang domain khác, thay lại domain bằng:
 
 ```bash
-sed -i 's|https://huubang1984.github.io/hr-email-translator|https://YOUR-DOMAIN|g' manifest.xml
+sed -i 's|https://hr-email-translator.vercel.app|https://YOUR-DOMAIN|g' manifest.xml
 ```
 
 Và đổi `<Id>` bằng GUID mới (sinh tại [guidgen.com](https://www.guidgen.com)).
