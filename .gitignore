@@ -1,0 +1,15 @@
+# Secrets / API keys — KHÔNG bao giờ commit
+API key*.txt
+*.key
+.env
+.env.*
+*credentials*.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Node (nếu sau này thêm build tooling)
+node_modules/
